@@ -12,6 +12,5 @@ urlpatterns=[
     path("products/", views.products, name="products"),
     path("products/<slug:slug>/", views.product_detail, name="product-detail"),
     path("contact/", views.contact, name="contact"),
-    path("students/", views.student, name="students"),
-    path("student/", views.student, name="student"),
+   
 ]

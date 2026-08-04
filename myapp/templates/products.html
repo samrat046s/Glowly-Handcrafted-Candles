@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Products | Glowly Handcrafted Candles{% endblock %}
+{% block content %}
+
+<section class="content-panel mb-4">
+  <p class="eyebrow">Our candles</p>
+  <h1>Choose a scent that matches the room</h1>
+  <p class="lead">Small-batch candles designed for cozy corners, gifts, and calm evening routines.</p>
+</section>
+
+<div class="row g-4">
+  {% for product in products %}
+  <div class="col-md-6 col-lg-4">
+    <article class="product-card h-100">
+      <span class="product-chip">Hand-poured</span>
+      {% if product.image %}
+      <div class="product-image-frame product-image-frame-grid">
+        <img
+          src="{% static product.image %}"
+          alt="{{ product.name }}"
+          class="product-preview-image product-preview-image-grid"
+        />
+      </div>
+      {% endif %}
+      <h2>{{ product.name }}</h2>
+      <p>{{ product.description }}</p>
+      <ul class="product-notes">
+        {% for note in product.notes %}
+        <li>{{ note }}</li>
+        {% endfor %}
+      </ul>
+      <div class="product-footer">
+        <strong>${{ product.price }}</strong>
+        <a class="btn btn-outline-dark" href="{% url 'product-detail' product.slug %}">View details</a>
+      </div>
+    </article>
+  </div>
+  {% endfor %}
+</div>
+
+{% endblock %}

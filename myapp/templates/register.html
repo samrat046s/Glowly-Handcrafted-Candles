@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Register | Glowly Handcrafted Candles{% endblock %}
+{% block content %}
+
+<section class="auth-shell">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-11 col-lg-8 col-xl-6">
+      <div class="auth-card auth-card-wide">
+        <div class="auth-brand">
+          <img src="{% static 'images/logo.svg' %}" alt="Glowly Handcrafted Candles" class="auth-logo" />
+          <p class="eyebrow mb-2">Create account</p>
+          <h1>Register your account</h1>
+          <p class="auth-subtitle">Join Glowly Handcrafted Candles to browse products and shop in one place.</p>
+        </div>
+
+        <form method="post" class="auth-form">
+          {% csrf_token %}
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">First Name</label>
+              <input type="text" name="first_name" class="form-control auth-control" value="{{ form_data.first_name }}" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Last Name</label>
+              <input type="text" name="last_name" class="form-control auth-control" value="{{ form_data.last_name }}" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Username</label>
+              <input type="text" name="username" class="form-control auth-control" value="{{ form_data.username }}" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input type="email" name="email" class="form-control auth-control" value="{{ form_data.email }}" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Password</label>
+              <input type="password" name="password" class="form-control auth-control" required />
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Confirm Password</label>
+              <input type="password" name="confirm_password" class="form-control auth-control" required />
+            </div>
+          </div>
+
+          <button class="btn btn-primary w-100 auth-submit mt-4" type="submit">Register</button>
+        </form>
+
+        <div class="auth-links">
+          <a href="{% url 'login' %}">Already have an account? Login</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

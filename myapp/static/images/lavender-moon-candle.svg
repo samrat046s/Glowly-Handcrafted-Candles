@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Lavender Moon Candle</title>
+  <desc id="desc">A purple lavender candle beside its matching box with a soft glowing flame.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf9fd"/>
+      <stop offset="100%" stop-color="#ebe4f2"/>
+    </linearGradient>
+    <linearGradient id="purpleGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b07bd8" stop-opacity="0.92"/>
+      <stop offset="58%" stop-color="#8f55bd" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#5a2d86" stop-opacity="0.98"/>
+    </linearGradient>
+    <linearGradient id="boxTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8c3aa"/>
+      <stop offset="100%" stop-color="#b69c7f"/>
+    </linearGradient>
+    <linearGradient id="label" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dcc7f1"/>
+      <stop offset="100%" stop-color="#b894d7"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="58%" cy="34%" r="35%">
+      <stop offset="0%" stop-color="#fff0bf" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fff0bf" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <ellipse cx="465" cy="290" rx="250" ry="170" fill="url(#glow)"/>
+
+  <g transform="translate(80 145)">
+    <rect x="0" y="140" width="330" height="430" rx="10" fill="#cab59c"/>
+    <rect x="0" y="140" width="330" height="60" fill="url(#boxTop)"/>
+    <rect x="0" y="190" width="330" height="340" fill="#c6aecf"/>
+    <rect x="38" y="232" width="254" height="236" rx="6" fill="#b58dd4"/>
+    <text x="156" y="277" text-anchor="middle" fill="#4f4360" font-family="Arial, Helvetica, sans-serif" font-size="24" letter-spacing="1">FRAGRANCED</text>
+    <text x="156" y="306" text-anchor="middle" fill="#4f4360" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="1">SOY WAX CANDLE</text>
+    <text x="156" y="364" text-anchor="middle" fill="#1c1530" font-family="Georgia, 'Times New Roman', serif" font-size="42">lavender</text>
+    <text x="156" y="404" text-anchor="middle" fill="#1c1530" font-family="Georgia, 'Times New Roman', serif" font-size="42">&amp; mint</text>
+    <text x="210" y="492" text-anchor="middle" fill="#f8c35a" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" transform="rotate(-90 210 492)">moon</text>
+    <text x="155" y="526" text-anchor="middle" fill="#2f243c" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="1">STONEGLOW</text>
+  </g>
+
+  <g transform="translate(500 140)">
+    <ellipse cx="150" cy="140" rx="140" ry="22" fill="#6f4a98" opacity="0.28"/>
+    <rect x="30" y="140" width="240" height="430" rx="28" fill="url(#purpleGlass)"/>
+    <rect x="50" y="180" width="200" height="365" rx="12" fill="#a86fd0" opacity="0.18"/>
+    <rect x="70" y="230" width="160" height="150" rx="4" fill="#dcc7f1"/>
+    <text x="150" y="272" text-anchor="middle" fill="#5f5276" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="0.8">lavender</text>
+    <text x="150" y="298" text-anchor="middle" fill="#5f5276" font-family="Arial, Helvetica, sans-serif" font-size="18" letter-spacing="0.8">&amp; mint</text>
+    <text x="150" y="350" text-anchor="middle" fill="#1c1530" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="1">STONEGLOW</text>
+    <ellipse cx="150" cy="472" rx="112" ry="18" fill="#531f7e" opacity="0.38"/>
+    <ellipse cx="150" cy="160" rx="14" ry="34" fill="#f0c25b"/>
+    <path d="M150 124c18 24 26 41 26 56 0 16-12 29-26 29s-26-13-26-29c0-15 8-32 26-56z" fill="#fff1c9"/>
+    <path d="M150 114c8 11 12 19 12 26 0 9-6 16-12 16s-12-7-12-16c0-7 4-15 12-26z" fill="#ffde8a"/>
+  </g>
+</svg>

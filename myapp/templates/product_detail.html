@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ product.name }} | Glowly Handcrafted Candles{% endblock %}
+{% block content %}
+
+<div class="row g-4 align-items-center">
+  <div class="col-lg-7">
+    <section class="content-panel">
+      <p class="eyebrow">Product detail</p>
+      {% if product.image %}
+      <img
+        src="{% static product.image %}"
+        alt="{{ product.name }}"
+        class="product-preview-image product-preview-image-detail"
+      />
+      {% endif %}
+      <h1>{{ product.name }}</h1>
+      <p class="lead">{{ product.description }}</p>
+      <p>{{ product.details }}</p>
+
+      <div class="detail-price">${{ product.price }}</div>
+
+      <ul class="product-notes mt-4">
+        {% for note in product.notes %}
+        <li>{{ note }}</li>
+        {% endfor %}
+      </ul>
+
+      <div class="hero-actions mt-4">
+        <a class="btn btn-primary" href="{% url 'products' %}">Back to products</a>
+        <a class="btn btn-outline-dark" href="{% url 'contact' %}">Request a custom order</a>
+      </div>
+    </section>
+  </div>
+  <div class="col-lg-5">
+    <div class="detail-side-panel">
+      <p class="eyebrow">Why it stands out</p>
+      <h2>Pairs well with evenings, baths, and gift boxes</h2>
+      <p>The scent profile is balanced so it feels rich without overpowering the room.</p>
+      <div class="related-list">
+        <h3>Related candles</h3>
+        {% for item in related_products %}
+        <a href="{% url 'product-detail' item.slug %}">
+          <span>{{ item.name }}</span>
+          <strong>${{ item.price }}</strong>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

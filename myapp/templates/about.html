@@ -1,20 +1,32 @@
-{% extends "base.html" %} {% block title %} About {% endblock %} {% block content %}
+{% extends "base.html" %}
+{% block title %}About | Glowly Handcrafted Candles{% endblock %}
+{% block content %}
 
-<h1>About Us</h1>
+<section class="content-panel">
+  <p class="eyebrow">About the studio</p>
+  <h1>Made for quiet rituals and warm rooms</h1>
+  <p class="lead">{{ story }}</p>
+</section>
 
-<p>
-  This project demonstrates Django Templates, Template Inheritance, Static
-  Files, Bootstrap and Template Language.
-</p>
-
-<h3>Technologies Used</h3>
-
-<ul>
-  <li>Django</li>
-  <li>HTML</li>
-  <li>CSS</li>
-  <li>Bootstrap</li>
-  <li>JavaScript</li>
-</ul>
+<div class="row g-4 mt-1">
+  <div class="col-md-4">
+    <div class="info-card h-100">
+      <h3>Our ingredients</h3>
+      <p>Soy wax, cotton wicks, and carefully chosen fragrance blends that stay elegant from first light to last burn.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="info-card h-100">
+      <h3>Our process</h3>
+      <p>Every candle is poured in small batches, cured for consistency, and packed with giftable presentation.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="info-card h-100">
+      <h3>Our promise</h3>
+      <p>Simple scents, thoughtful details, and a product line that feels premium without being overdesigned.</p>
+    </div>
+  </div>
+</div>
 
 {% endblock %}

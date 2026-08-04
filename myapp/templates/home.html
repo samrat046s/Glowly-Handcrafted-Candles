@@ -1,15 +1,61 @@
-{% extends "base.html" %} {% block title %} Home {% endblock %} {% block content%}
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Home | Glowly Handcrafted Candles{% endblock %}
+{% block content %}
 
-<h1>Welcome {{ name }}</h1>
+<section class="hero-panel">
+    <div class="hero-copy">
+        <div class="hero-logo-mark" aria-label="Glowly Handcrafted Candles"></div>
+        <p class="eyebrow">Hand-poured candle studio</p>
+        <h1>{{ store_name }}</h1>
+        <p class="hero-text">{{ tagline }}</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="{% url 'products' %}">Shop Candles</a>
+            <a class="btn btn-outline-light btn-lg" href="{% url 'about' %}">Our Story</a>
+        </div>
+        <div class="hero-meta">
+            <div>
+                <strong>{{ highlight_count }}+</strong>
+                <span>signature scents</span>
+            </div>
+            <div>
+                <strong>Clean</strong>
+                <span>soy-based wax blends</span>
+            </div>
+            <div>
+                <strong>Gift</strong>
+                <span>ready for any occasion</span>
+            </div>
+        </div>
+    </div>
+    <div class="hero-card">
+        <span class="hero-card-label">Best seller</span>
+        <div class="product-image-frame product-image-frame-hero">
+            <img
+                src ="{% static 'images/amber-vanilla-candle.png' %}"
+                alt="Amber Vanilla Candle"
+                class="product-preview-image product-preview-image-hero"
+            />
+        </div>
+        <h2>Amber Vanilla Candle</h2>
+        <p>Warm vanilla, amber, and sandalwood in a reusable glass jar.</p>
+        <div class="hero-card-price">$24</div>
+        <a class="btn btn-dark w-100" href="{% url 'product-detail' 'amber-vanilla-candle' %}">View details</a>
+    </div>
+</section>
 
-<p class="lead">This website is built using Django Templates.</p>
+<section class="feature-grid mt-5">
+    {% for product in featured_products %}
+    <article class="feature-card">
+        <p class="feature-label">Featured scent</p>
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <div class="d-flex justify-content-between align-items-center">
+            <strong>${{ product.price }}</strong>
+            <a href="{% url 'product-detail' product.slug %}">Explore</a>
+        </div>
+    </article>
+    {% endfor %}
+</section>
 
-{% if logged_in %}
-
-<div class="alert alert-success">You are successfully logged in.</div>
-
-{% else %}
-
-<div class="alert alert-warning">Please login first.</div>
-
-{% endif %} {% endblock %}
+{% endblock %}

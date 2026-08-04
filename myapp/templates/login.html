@@ -1,125 +1,208 @@
 {% extends "base.html" %}
 {% load static %}
+
 {% block title %}Login | Glowly Handcrafted Candles{% endblock %}
+
 {% block content %}
 
 <section class="auth-page">
   <div class="auth-page-shell">
     <div class="row g-0 auth-page-grid align-items-stretch">
+
+      <!-- Left Side -->
       <div class="col-12 col-xl-5">
         <div class="auth-panel auth-panel-left h-100">
-          <img src="{% static 'images/logo.svg' %}" alt="Glowly Handcrafted Candles" class="auth-logo auth-logo-left" />
+
+          <img
+            src="{% static 'images/logo.svg' %}"
+            alt="Glowly Handcrafted Candles"
+            class="auth-logo auth-logo-left"
+          >
 
           <div class="auth-heading-block">
-            <p class="eyebrow mb-2">Member access</p>
+            <p class="eyebrow mb-2">Member Access</p>
+
             <h1>Welcome Back</h1>
+
             <p class="auth-subtitle">
-              Sign in to your Glowly account for a calmer, more luxurious candle shopping experience.
+              Sign in to your Glowly account to continue shopping.
             </p>
           </div>
 
-          <form method="post" class="auth-form">
+          {% if error %}
+          <div class="alert alert-danger">
+              {{ error }}
+          </div>
+          {% endif %}
+
+          <form method="POST" class="auth-form">
+
             {% csrf_token %}
-            <input type="hidden" name="next" value="{{ next }}" />
 
             <div class="mb-3">
-              <label class="form-label auth-label">Username / Email</label>
+              <label class="form-label auth-label">
+                Username
+              </label>
+
               <input
                 type="text"
-                name="identifier"
+                name="username"
                 class="form-control auth-control auth-input"
-                placeholder="Enter your username or email"
-                value="{{ identifier }}"
+                placeholder="Enter your username"
                 required
-              />
+              >
             </div>
 
             <div class="mb-3">
-              <label class="form-label auth-label">Password</label>
+              <label class="form-label auth-label">
+                Password
+              </label>
+
               <input
                 type="password"
                 name="password"
                 class="form-control auth-control auth-input"
                 placeholder="Enter your password"
                 required
-              />
+              >
             </div>
 
             <div class="auth-meta-row">
+
               <div class="form-check auth-check">
-                <input class="form-check-input" type="checkbox" value="1" id="rememberMe" name="remember_me" />
-                <label class="form-check-label" for="rememberMe">Remember Me</label>
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="rememberMe"
+                >
+
+                <label class="form-check-label" for="rememberMe">
+                  Remember Me
+                </label>
               </div>
 
-              <a href="#" class="auth-forgot-link" aria-disabled="true">Forgot Password?</a>
+              <a href="#" class="auth-forgot-link">
+                Forgot Password?
+              </a>
+
             </div>
 
-            <button class="btn btn-primary w-100 auth-submit auth-submit-lg" type="submit">Login</button>
+            <button
+              type="submit"
+              class="btn btn-primary w-100 auth-submit auth-submit-lg"
+            >
+              Login
+            </button>
 
             <div class="auth-divider">
               <span>OR</span>
             </div>
 
-            <button type="button" class="btn btn-outline-dark w-100 auth-google-btn">
+            <button
+              type="button"
+              class="btn btn-outline-dark w-100 auth-google-btn"
+            >
               Continue with Google
             </button>
+
           </form>
 
           <div class="auth-links auth-links-bottom">
-            <a href="{% url 'register' %}">Don't have an account? Register</a>
+
+            <a href="{% url 'register' %}">
+              Don't have an account? Register
+            </a>
+
           </div>
+
         </div>
       </div>
 
+      <!-- Right Side -->
       <div class="col-12 col-xl-7">
+
         <div class="auth-panel auth-panel-right h-100">
+
           <span class="auth-blob auth-blob-1"></span>
           <span class="auth-blob auth-blob-2"></span>
           <span class="auth-blob auth-blob-3"></span>
 
           <div class="auth-hero-copy">
+
             <div class="auth-hero-image-shell">
+
               <picture class="auth-hero-picture">
-                <source srcset="{% static 'images/amber-vanilla-candle.svg' %}" type="image/svg+xml" />
+
+                <source
+                  srcset="{% static 'images/amber-vanilla-candle.png' %}"
+                  type="image/svg+xml"
+                >
+
                 <img
-                  src="{% static 'images/amber-vanilla-candle.png' %}"
-                  alt="Amber Vanilla Candle"
+                  src="{% static 'images/lavender-moon-candle.svg' %}"
+                  alt="Lavender Moon Candle"
                   class="auth-hero-image"
-                />
+                >
+
               </picture>
+
             </div>
 
             <div class="auth-floating-card">
-              <p class="auth-floating-label">Best Selling Candle</p>
+
+              <p class="auth-floating-label">
+                Best Selling Candle
+              </p>
+
               <h3>Amber Vanilla</h3>
-              <p>Warm, elegant, and crafted to make every room feel welcoming.</p>
+
+              <p>
+                Warm, elegant and handcrafted with premium soy wax.
+              </p>
+
             </div>
 
             <div class="auth-hero-text">
-              <p class="eyebrow mb-2">Glowly Handcrafted Candles</p>
-              <h2>Handcrafted Candles for Every Moment</h2>
-              <p>
-                Explore premium soy candles inspired by cozy evenings, thoughtful gifting, and refined home rituals.
+
+              <p class="eyebrow mb-2">
+                Glowly Handcrafted Candles
               </p>
+
+              <h2>
+                Handcrafted Candles for Every Moment
+              </h2>
+
+              <p>
+                Explore premium handcrafted candles inspired by cozy evenings and meaningful gifting.
+              </p>
+
             </div>
 
             <div class="auth-feature-grid">
+
               <div class="auth-feature-card">
                 <span>✓</span>
                 <p>Premium Soy Wax</p>
               </div>
+
               <div class="auth-feature-card">
                 <span>✓</span>
                 <p>Handmade in Nepal</p>
               </div>
+
               <div class="auth-feature-card">
                 <span>✓</span>
                 <p>Eco-Friendly</p>
               </div>
+
             </div>
+
           </div>
+
         </div>
+
       </div>
+
     </div>
   </div>
 </section>

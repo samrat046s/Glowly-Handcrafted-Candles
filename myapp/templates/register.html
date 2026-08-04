@@ -1,58 +1,50 @@
-{% extends "base.html" %}
-{% load static %}
-{% block title %}Register | Glowly Handcrafted Candles{% endblock %}
-{% block content %}
+from django.contrib.auth.models import User
+from django.contrib.auth import login
 
-<section class="auth-shell">
-  <div class="row justify-content-center">
-    <div class="col-12 col-md-11 col-lg-8 col-xl-6">
-      <div class="auth-card auth-card-wide">
-        <div class="auth-brand">
-          <img src="{% static 'images/logo.svg' %}" alt="Glowly Handcrafted Candles" class="auth-logo" />
-          <p class="eyebrow mb-2">Create account</p>
-          <h1>Register your account</h1>
-          <p class="auth-subtitle">Join Glowly Handcrafted Candles to browse products and shop in one place.</p>
-        </div>
+def register_view(request):
 
-        <form method="post" class="auth-form">
-          {% csrf_token %}
+    if request.user.is_authenticated:
+        return redirect("home")
 
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label">First Name</label>
-              <input type="text" name="first_name" class="form-control auth-control" value="{{ form_data.first_name }}" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Last Name</label>
-              <input type="text" name="last_name" class="form-control auth-control" value="{{ form_data.last_name }}" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Username</label>
-              <input type="text" name="username" class="form-control auth-control" value="{{ form_data.username }}" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Email</label>
-              <input type="email" name="email" class="form-control auth-control" value="{{ form_data.email }}" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Password</label>
-              <input type="password" name="password" class="form-control auth-control" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Confirm Password</label>
-              <input type="password" name="confirm_password" class="form-control auth-control" required />
-            </div>
-          </div>
+    if request.method == "POST":
 
-          <button class="btn btn-primary w-100 auth-submit mt-4" type="submit">Register</button>
-        </form>
+        first_name = request.POST.get("first_name")
+        last_name = request.POST.get("last_name")
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        confirm = request.POST.get("confirm_password")
 
-        <div class="auth-links">
-          <a href="{% url 'login' %}">Already have an account? Login</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+        # Password check
+        if password != confirm:
+            return render(request, "register.html", {
+                "error": "Passwords do not match.",
+            })
 
-{% endblock %}
+        # Username already exists
+        if User.objects.filter(username=username).exists():
+            return render(request, "register.html", {
+                "error": "Username already exists.",
+            })
+
+        # Email already exists
+        if User.objects.filter(email=email).exists():
+            return render(request, "register.html", {
+                "error": "Email already exists.",
+            })
+
+        # Create user
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password,
+            first_name=first_name,
+            last_name=last_name,
+        )
+
+        # Automatically login
+        login(request, user)
+
+        return redirect("home")
+
+    return render(request, "register.html")

@@ -1,50 +1,231 @@
-from django.contrib.auth.models import User
-from django.contrib.auth import login
 
-def register_view(request):
+{% load static %}
 
-    if request.user.is_authenticated:
-        return redirect("home")
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | Glowly Handcrafted Candles</title>
 
-    if request.method == "POST":
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
 
-        first_name = request.POST.get("first_name")
-        last_name = request.POST.get("last_name")
-        username = request.POST.get("username")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
-        confirm = request.POST.get("confirm_password")
+<body>
 
-        # Password check
-        if password != confirm:
-            return render(request, "register.html", {
-                "error": "Passwords do not match.",
-            })
+<div class="container-fluid auth-page">
+    <div class="auth-page-shell">
 
-        # Username already exists
-        if User.objects.filter(username=username).exists():
-            return render(request, "register.html", {
-                "error": "Username already exists.",
-            })
+        <div class="row g-0 auth-page-grid">
 
-        # Email already exists
-        if User.objects.filter(email=email).exists():
-            return render(request, "register.html", {
-                "error": "Email already exists.",
-            })
+            <!-- LEFT PANEL -->
+            <div class="col-lg-5 auth-panel auth-panel-left">
 
-        # Create user
-        user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password,
-            first_name=first_name,
-            last_name=last_name,
-        )
+                <img
+                    src="{% static 'images/logo.svg' %}"
+                    class="auth-logo auth-logo-left"
+                    alt="Glowly Logo">
 
-        # Automatically login
-        login(request, user)
+                <div class="auth-heading-block">
+                    <h1>Create Your Account</h1>
+                    <p class="auth-subtitle">
+                        Join Glowly and discover handcrafted candles made with
+                        premium soy wax and beautiful fragrances.
+                    </p>
+                </div>
 
-        return redirect("home")
+                {% if error %}
+                <div class="alert alert-danger auth-message">
+                    {{ error }}
+                </div>
+                {% endif %}
 
-    return render(request, "register.html")
+                <form method="POST" class="auth-form">
+
+                    {% csrf_token %}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="auth-label">
+                                First Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="first_name"
+                                class="form-control auth-input"
+                                required>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="auth-label">
+                                Last Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="last_name"
+                                class="form-control auth-input"
+                                required>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="auth-label">
+                            Username
+                        </label>
+
+                        <input
+                            type="text"
+                            name="username"
+                            class="form-control auth-input"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="auth-label">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control auth-input"
+                            required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="auth-label">
+                            Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="password"
+                            class="form-control auth-input"
+                            required>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label class="auth-label">
+                            Confirm Password
+                        </label>
+
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            class="form-control auth-input"
+                            required>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-dark w-100 auth-submit auth-submit-lg">
+                        Create Account
+                    </button>
+
+                </form>
+
+                <div class="auth-links auth-links-bottom mt-4">
+                    <span>
+                        Already have an account?
+                        <a href="{% url 'login' %}">
+                            Sign In
+                        </a>
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- RIGHT PANEL -->
+
+            <div class="col-lg-7 auth-panel auth-panel-right">
+
+                <div class="auth-blob auth-blob-1"></div>
+                <div class="auth-blob auth-blob-2"></div>
+                <div class="auth-blob auth-blob-3"></div>
+
+                <div class="auth-hero-copy">
+
+                    <div class="auth-hero-image-shell">
+
+                        <div class="auth-hero-picture">
+
+                            <img
+                                src="{% static 'images/amber-vanilla-candle.png' %}"
+                                class="auth-hero-image"
+                                alt="Amber Vanilla Candle">
+
+                        </div>
+
+                    </div>
+
+                    <div class="auth-floating-card">
+
+                        <div class="auth-floating-label">
+                            Best Selling Candle
+                        </div>
+
+                        <h3>Amber Vanilla</h3>
+
+                        <p>
+                            Warm vanilla bean, amber resin and sandalwood,
+                            handcrafted with premium soy wax for a clean,
+                            long-lasting burn.
+                        </p>
+
+                    </div>
+
+                    <div class="auth-hero-text">
+
+                        <h2>Handcrafted with Care</h2>
+
+                        <p>
+                            Every Glowly candle is carefully hand-poured using
+                            premium ingredients to create a warm, relaxing,
+                            and elegant atmosphere.
+                        </p>
+
+                    </div>
+
+                    <div class="auth-feature-grid">
+
+                        <div class="auth-feature-card">
+                            <span>✓</span>
+                            <p>Natural Soy Wax</p>
+                        </div>
+
+                        <div class="auth-feature-card">
+                            <span>✓</span>
+                            <p>Premium Fragrance</p>
+                        </div>
+
+                        <div class="auth-feature-card">
+                            <span>✓</span>
+                            <p>Handcrafted Quality</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
